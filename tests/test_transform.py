@@ -67,6 +67,6 @@ def test_label_result_custom_labels():
 def test_label_result_on_team_matches(matches_df):
     team_matches = to_team_matches(matches_df)
     team_matches["result"] = label_result(team_matches["goals_for"], team_matches["goals_against"])
-    # Every match yields one win and one loss (no draws in the fixture)
+    # Each decided match gives one win and one loss; the 3-3 draw gives two draws
     assert team_matches["result"].value_counts().to_dict() == {"Win": 5, "Loss": 5, "Draw": 2}
 
