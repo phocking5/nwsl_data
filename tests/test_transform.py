@@ -41,7 +41,7 @@ def test_rolling_form_portland(matches_df):
     team_matches = to_team_matches(matches_df)
     team_matches = add_rolling_form(team_matches, "goals_for", window=3)
     portland_form = team_matches.loc[team_matches["team"] == "Portland", "form_goals_for_last3"]
-    # Average of Portland's previous 3 matches (goals: 1, 1, 0, 2, 2, 1);
+    # Average of Portland's previous 3 matches (goals: 1, 1, 0, 2, 2, 3);
     # NaN until a full window of 3 earlier matches exists
     expected_form = [np.nan, np.nan, np.nan, 2/3, 1.0, 4/3]
     np.testing.assert_allclose(portland_form.to_numpy(), expected_form)

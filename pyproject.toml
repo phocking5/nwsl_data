@@ -10,6 +10,7 @@ dependencies = [
     "pandas",
     "numpy",
     "requests",
+    "python-dotenv",
 ]
 
 [project.optional-dependencies]
