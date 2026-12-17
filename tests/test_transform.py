@@ -45,3 +45,19 @@ def test_rolling_form_portland(matches_df):
     expected_form = [np.nan, np.nan, np.nan, 2/3, 1.0, 4/3]
     np.testing.assert_allclose(portland_form.to_numpy(), expected_form)
 
+def test_label_result_default_labels():
+    goals_for = pd.Series([2, 0, 1])
+    goals_against = pd.Series([1, 3, 1])
+    result = label_result(goals_for, goals_against)
+    assert result.tolist() == ["Win", "Loss", "Draw"]
+
+def test_label_result_custom_labels():
+    result = label_result(pd.Series([3, 1, 0]), pd.Series([0, 1, 2]), labels=("W", "L", "D"))
+    assert result.tolist() == ["W", "D", "L"]
+
+def test_label_result_on_team_matches(matches_df):
+    team_matches = to_team_matches(matches_df)
+    team_matches["result"] = label_result(team_matches["goals_for"], team_matches["goals_against"])
+    # Every match yields one win and one loss (no draws in the fixture)
+    assert team_matches["result"].value_counts().to_dict() == {"Win": 6, "Loss": 6}
+
