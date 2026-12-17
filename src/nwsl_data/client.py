@@ -122,6 +122,10 @@ class ImpectClient:
         """All matches in one iteration."""
         return self.get(f"iterations/{iteration_id}/matches")
 
+    def squads(self, iteration_id: int) -> list[dict]:
+        """All squads (teams) in one iteration."""
+        return self.get(f"iterations/{iteration_id}/squads")
+
     def events(self, match_id: int) -> list[dict]:
         """All events in one match."""
         return self.get(f"matches/{match_id}/events")
